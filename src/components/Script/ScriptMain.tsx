@@ -1,57 +1,35 @@
-import MediaQuery from "react-responsive";
-import { Link } from 'react-router-dom';
+import MediaQuery from 'react-responsive';
 
-import { getUrl } from '../../CommonUtil'
-import { LogoInf } from '../Common/LogoInf'
+import { SCENARIOS } from '../../data/scenarios';
+import { PageHeader } from '../Common/PageHeader';
+import { ScenarioCover } from './ScenarioCover';
 import { ScriptList } from './ScriptList';
-
-import story1 from '../../assets/scenario/scenario1/page1.jpg';
-import story2 from '../../assets/scenario/scenario2/page1.jpg';
-import story3 from '../../assets/scenario/scenario3/page1.jpg';
 
 import classes from './scss/ScriptMain.module.scss';
 
 export const ScriptMain = () => {
-
-    const baseURL = "../"
-
     return (
         <>
-            <header className = 'w-container'>
-                <a href= {getUrl()}>
-                    <LogoInf type = {1}></LogoInf>
-                </a>
-            </header>
-            <MediaQuery query = '(min-width: 768px)'>
+            <PageHeader />
+            <MediaQuery query='(min-width: 768px)'>
                 <main className={classes.mainClass}>
                     <label>脚本作品集</label>
                     <div className={classes.listScripts}>
-                        <ScriptList></ScriptList>
+                        <ScriptList />
                     </div>
                 </main>
             </MediaQuery>
-            <MediaQuery query = '(max-width: 767px)'>
-                <div className= {classes.mainClass}>
+            <MediaQuery query='(max-width: 767px)'>
+                <div className={classes.mainClass}>
                     <label>脚本作品集</label>
-                    <div style = {{padding: "150px 0"}}>
-                        <Link to = {`${baseURL}detailScenario?story=1`}>
-                            <img src={story1} alt = {"scenario1"} className={classes.scriptImg} />
-                        </Link>
-                    </div>
-
-                    <div>
-                        <Link to = {`${baseURL}detailScenario?story=2`}>
-                            <img src={story2} alt = {"scenario2"} className={classes.scriptImg} />
-                        </Link>
-                    </div>
-
-                    <div style = {{padding: "150px 0"}}>
-                        <Link to = {`${baseURL}detailScenario?story=3`}>
-                            <img src={story3} alt = {"scenario3"} className={classes.scriptImg} />
-                        </Link>
-                    </div>
+                    {SCENARIOS.map((scenario, index) => (
+                        // 1枚おきに上下の余白を入れて間隔をあける
+                        <div key={scenario.id} style={index % 2 === 0 ? { padding: '150px 0' } : undefined}>
+                            <ScenarioCover scenario={scenario} className={classes.scriptImg} />
+                        </div>
+                    ))}
                 </div>
             </MediaQuery>
         </>
-    )
-}
+    );
+};

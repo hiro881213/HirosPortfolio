@@ -1,44 +1,20 @@
-import type { FC } from "react";
-import Particles from "react-tsparticles";
-import classes from "./scss/Particle.module.scss";
-import ParticlesParams from '../../assets/particles-default.json';
-import ParticlesParams2 from '../../assets/particles-default2.json';
-import ParticlesParams3 from '../../assets/particles-default3.json';
+import { useMemo } from 'react';
+import Particles from 'react-tsparticles';
 
+import classes from './scss/Particle.module.scss';
+import particlesParams1 from '../../assets/particles-default.json';
+import particlesParams2 from '../../assets/particles-default2.json';
+import particlesParams3 from '../../assets/particles-default3.json';
 
-export const HomeParticles: FC = () => {
+const PARTICLE_PRESETS = [particlesParams1, particlesParams2, particlesParams3];
 
-    // 乱数を生成する
-    const min = 1 ;
-    const max = 9 ;
-
-    const randomVal = Math.floor( Math.random() * (max + 1 - min) ) + min ;
-
-    let targetJSON = {};
-
-    if (randomVal <= 3) {
-
-        targetJSON = ParticlesParams;
-
-    } else if  (randomVal <= 6 && randomVal > 3) {
-
-        targetJSON = ParticlesParams2;
-
-    } else {
-
-        targetJSON = ParticlesParams3;
-
-    }
-
-    // 背景色を設定する
-    const params = targetJSON;
-
-    return (
-        <>
-            <Particles
-                className={classes.Particle}
-                options = {params}/>
-        </>
+// 背景のパーティクル。表示のたびに3種類からランダムに選ぶ
+export const HomeParticles = () => {
+    // 再描画でパターンが変わらないよう、最初の表示時に一度だけ選ぶ
+    const options = useMemo(
+        () => PARTICLE_PRESETS[Math.floor(Math.random() * PARTICLE_PRESETS.length)],
+        [],
     );
 
+    return <Particles className={classes.Particle} options={options as object} />;
 };

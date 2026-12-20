@@ -1,25 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import reportWebVitals from './reportWebVitals';
-import { BrowserRouter} from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 
 import './index.scss';
 import App from './App';
-
-import { getUrl } from './CommonUtil';
-
-const baseURL = getUrl();
+import reportWebVitals from './reportWebVitals';
+import { getBaseUrl } from './utils/url';
 
 const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
+    document.getElementById('root') as HTMLElement
 );
 
 root.render(
-  <React.StrictMode>
-    <BrowserRouter basename={baseURL}>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>
+    <React.StrictMode>
+        <BrowserRouter basename={getBaseUrl()}>
+            <App />
+        </BrowserRouter>
+    </React.StrictMode>
 );
 
 reportWebVitals();

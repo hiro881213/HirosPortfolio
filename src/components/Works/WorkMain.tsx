@@ -1,82 +1,47 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useMemo } from 'react';
 
-import { getUrl } from '../../CommonUtil'
-import { LogoInf } from '../Common/LogoInf'
-import { WorkItems } from './WorkItems'
-import { WorkDetail } from './WorkDetail'
+import { useScrollToTop } from '../../hooks/useScrollToTop';
+import { importAll } from '../../utils/importAll';
+import { PageHeader } from '../Common/PageHeader';
+import { WorkItems } from './WorkItems';
+import { WorkDetail } from './WorkDetail';
 
 import './scss/work.scss';
 
+// graphics フォルダ内の画像を全て読み込む（require.context は jest で使えないため描画時に呼ぶ）
+const loadGraphics = () => importAll(require.context('../../assets/graphics', true, /\.(jpg)$/));
+
 export const WorkMain = () => {
 
-    const { pathname } = useLocation();
+    useScrollToTop();
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [pathname]);
-
-    // ファイル読み込み処理
-    const importAll = (r: __WebpackModuleApi.RequireContext) => {
-        return r.keys().map(v => r(v) as string);
-    }
-
-    // Graphicsディレクトリの内部を全て取り出す
-    const images = importAll(require.context('../../assets/graphics', true, /\.(jpg)$/));
+    const images = useMemo(loadGraphics, []);
 
     return (
         <>
-            <header className = 'workContainer w-container'>
-                <a href= {getUrl()}>
-                    <LogoInf type = {1}></LogoInf>
-                </a>
-            </header>
+            <PageHeader className='workContainer w-container' />
 
-            <div className = 'workTitle'>
+            <div className='workTitle'>
                 <h1>Works</h1>
             </div>
 
-            <section className = 'graphics'>
-
-                <div className = 'graphicsContainer w-container'>
-                {
-                    (() => {
-
-                        // ファイル一覧リストを生成する
-                        const items: any[] = [];
-
-                        // ファイル一覧リストに各画像をセットする
-                        images.forEach( (image:any, index: number) => {
-                            items.push(<WorkItems pictUrl = {image} target = {index + 1} key = {image}></WorkItems>)
-                        });
-
-                        return items;
-
-                    })()
-                }
+            <section className='graphics'>
+                <div className='graphicsContainer w-container'>
+                    {images.map((image, index) => (
+                        <WorkItems pictUrl={image} workNo={index + 1} key={image} />
+                    ))}
                 </div>
             </section>
-            <section className = 'workDetail'>
-                <div className = 'workTitle titleSpace'>
+            <section className='workDetail'>
+                <div className='workTitle titleSpace'>
                     <h1>Detail Works</h1>
                 </div>
                 <div>
-                {
-                    (() => {
-
-                        const detailItems: any[] = [];
-
-                        images.forEach( (image:any, index: number) => {
-                            detailItems.push(<WorkDetail pictUrl = {image}>{index + 1}</WorkDetail>)
-                        });
-
-                        return detailItems;
-
-                    })()
-                }
+                    {images.map((image, index) => (
+                        <WorkDetail pictUrl={image} workNo={index + 1} key={image} />
+                    ))}
                 </div>
             </section>
         </>
     );
-
-}
+};

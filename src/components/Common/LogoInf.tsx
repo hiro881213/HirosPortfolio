@@ -1,12 +1,14 @@
-import './scss/LofoInf.scss'
+import './scss/LofoInf.scss';
 
-export const LogoInf = (prop: any) => {
+type Props = {
+    // 1: ヘッダー用ロゴ / 2: トップページのタイトル用ロゴ
+    type: 1 | 2;
+};
 
+export const LogoInf = ({ type }: Props) => {
     return (
-        <>
-            <div className='container'>
-                <div className={`infinity${prop.type}`}></div>
-            </div>
-        </>
-    )
-}
+        <div className='container'>
+            <div className={`infinity${type}`}></div>
+        </div>
+    );
+};
