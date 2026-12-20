@@ -1,31 +1,15 @@
-import 'animate.css';
-import { useAppearOnce } from '../../hooks/useAppearOnce';
+import { Reveal } from '../Common/Reveal';
 
-type Props = {
-    url: string;
-};
-
-// スキルのアイコン1つ分。画面に入ったら回転しながら表示する
-export const AboutSkillArticle = ({ url }: Props) => {
-    const { ref, inView } = useAppearOnce('-50px');
-
-    return (
-        <article ref={ref} className='skillPost'>
-            {inView && (
-                <figure className='animate__animated animate__rotateInDownLeft'>
-                    <img src={url} alt='' />
-                </figure>
-            )}
-        </article>
-    );
-};
-
-// アイコンを横に並べる
+// スキルのアイコンを並べる。画面に入ったら1つずつ順に表示する
 export const SkillList = ({ urls }: { urls: string[] }) => {
     return (
-        <div className='skill-container'>
+        <div className='skillGrid'>
             {urls.map((url, index) => (
-                <AboutSkillArticle url={url} key={index} />
+                <Reveal key={index} variant='zoom' delay={index * 60}>
+                    <figure className='skillTile'>
+                        <img src={url} alt='' loading='lazy' />
+                    </figure>
+                </Reveal>
             ))}
         </div>
     );

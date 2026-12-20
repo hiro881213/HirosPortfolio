@@ -4,8 +4,8 @@ import { useSearchParams, Link } from 'react-router-dom';
 import type { FlipSetting } from 'page-flip';
 
 import { findScenario } from '../../data/scenarios';
+import { SiteHeader } from '../Common/SiteHeader';
 import { FlipBook } from './FlipBook';
-import type { FlipBookButtonStyle } from './FlipBook';
 
 import './styles.css';
 
@@ -18,11 +18,9 @@ const commonSettings = {
     flippingTime: 800,
 } as const;
 
-const pcSettings: FlipSetting = { ...commonSettings, width: 600, height: 700, usePortrait: false };
-const smartSettings: FlipSetting = { ...commonSettings, width: 300, height: 297, usePortrait: true };
-
-const pcButtonStyle: FlipBookButtonStyle = { wrapper: { textAlign: 'center' }, next: {} };
-const smartButtonStyle: FlipBookButtonStyle = { wrapper: { textAlign: 'center', marginTop: '100px' }, next: { marginRight: '140px' } };
+// PC は見開き。ヘッダーとボタンを含めて一画面に収まる大きさにしている
+const pcSettings: FlipSetting = { ...commonSettings, width: 540, height: 630, usePortrait: false };
+const smartSettings: FlipSetting = { ...commonSettings, width: 320, height: 317, usePortrait: true };
 
 // ------------------------------------------------
 // 脚本ページ（?story=<脚本番号>）
@@ -42,33 +40,35 @@ export const ReadScenarioMain = () => {
 
     return (
         <>
-            <MediaQuery query='(min-width: 768px)'>
-                <FlipBook
-                    pages={pages}
-                    settings={pcSettings}
-                    padToEven
-                    className='magazine'
-                    style={{ width: 1200, height: 700 }}
-                    buttonStyle={pcButtonStyle} />
-            </MediaQuery>
+            <SiteHeader />
+            <main className='readPage'>
+                <div className='readPage__top w-container'>
+                    <Link to='/script' className='readPage__back'>
+                        <span aria-hidden='true'>←</span> 脚本一覧へ
+                    </Link>
+                    <MediaQuery query='(min-width: 768px)'>
+                        <span className='readPage__hint'>ページの端をドラッグ、または ← → キーでもめくれます</span>
+                    </MediaQuery>
+                </div>
 
-            <MediaQuery query='(max-width: 767px)'>
-                <div style={{ marginTop: '100px', textAlign: 'center' }}>
+                <MediaQuery query='(min-width: 768px)'>
+                    <FlipBook
+                        pages={pages}
+                        settings={pcSettings}
+                        padToEven
+                        className='magazine'
+                        style={{ width: 1080, height: 630 }} />
+                </MediaQuery>
+
+                <MediaQuery query='(max-width: 767px)'>
                     <FlipBook
                         pages={pages}
                         settings={smartSettings}
                         padToEven={false}
                         className='magazine'
-                        style={{ width: 300, height: 297 }}
-                        buttonStyle={smartButtonStyle} />
-                </div>
-            </MediaQuery>
-
-            <div className='button'>
-                <Link to='../script'>
-                    <button>Go Back</button>
-                </Link>
-            </div>
+                        style={{ width: 320, height: 317 }} />
+                </MediaQuery>
+            </main>
         </>
     );
 };

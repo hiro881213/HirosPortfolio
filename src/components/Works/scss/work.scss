@@ -1,138 +1,169 @@
-$space: clamp(90px, 9vw, 120px);
-.workContainer {
-    margin-top: 20px;
-    A {
-        text-decoration: none;
-    }
-    H1 {
-        min-height: 0vw;
-        line-height: 1.2em;
-        margin-top: -87px;
-        position: sticky;
+// ------------------------------------------------
+// Works ページ
+// ------------------------------------------------
+
+.works__section {
+    padding: clamp(56px, 8vw, 110px) 0;
+    background: var(--c-light);
+    &--detail {
+        background: var(--c-surface);
     }
 }
 
-.workTitle {
-    text-align: center;
-    H1 {
-        font-weight: 200;
-        font-size: clamp(40px, 5.2vw, 70px);
-        font-family: 'Monoton', cursive;
-        min-height: 0;
-        color: #4b4b4b;
-    }
+.works__lead {
+    margin: -24px 0 36px;
+    color: var(--c-muted);
+    font-size: 14px;
 }
 
-.graphics {
-    padding: $space 0;
-    background-color: #fffff9;
-    .graphicsContainer {
-        display: grid;
-        gap: 32px 50px;
-        A {
-            text-decoration: none;
-        }
-        FIGURE {
-            margin: 0;
-            padding: $space 0;
-            IMG {
-                max-width: 100%;
-                height: auto;
-                aspect-ratio: 3 / 2;
-                object-fit: cover;
-            }
-            SPAN {
-                text-align: center;
-                H2 {
-                    color: #808080;
-                    font-weight: normal;
-                    font-size: clamp(12px, 0.9vw, 20px);
-                }
-            }
-        }
-    }
-}
+/** 一覧 */
 
-@supports not (aspect-ratio: 3 / 2) {
-    .graphicsContainer {
-        IMG {
-            height: 180px;
-        }
-    }
-}
-
-.workTitle {
-    margin-top: 40px;
-}
-
-.graphicsContainer {
+.workGrid {
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
-    IMG {
-        max-width: 40%;
+    gap: 24px;
+}
+
+.workThumb {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    figure {
+        position: relative;
+    }
+    img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        transition: transform 0.8s var(--ease);
+    }
+    figcaption {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: grid;
+        padding: 40px 18px 14px;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75));
+        transform: translateY(30%);
+        opacity: 0;
+        transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+    }
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+        img {
+            transform: scale(1.06);
+        }
+        figcaption {
+            transform: none;
+            opacity: 1;
+        }
     }
 }
 
-@media (max-width: 767px) {
-    .graphics {
-        padding: 20px;
-        H2 {
-            font-size: 12px!important;
+.workThumb__title {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.workThumb__tool {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/** 詳細 */
+
+.workDetailItem {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding: 40px 0;
+    scroll-margin-top: var(--header-h);
+    & + & {
+        border-top: 1px solid var(--c-line);
+    }
+    &.is-reverse {
+        grid-template-columns: 1fr 1.4fr;
+        .workDetailItem__image {
+            order: 2;
         }
     }
-    .graphicsContainer {
+    h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: clamp(22px, 2.4vw, 30px);
+        font-weight: 800;
+        line-height: 1.3;
+    }
+}
+
+.workDetailItem__image img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+}
+
+.workDetailItem__no {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.85;
+}
+
+.workDetailItem__tool {
+    margin: 0 0 16px;
+    color: var(--c-muted);
+    font-size: 13px;
+}
+
+.workDetailItem__message {
+    margin: 0;
+    color: #3d4252;
+    font-size: 15px;
+}
+
+@media (max-width: 767px) {
+    .workGrid {
         grid-template-columns: repeat(2, 1fr);
-        FIGURE {
-            padding: 20px 0!important;
+        gap: 12px;
+    }
+    .workThumb {
+        border-radius: 12px;
+        // スマホはホバーできないので、タイトルを常に表示する
+        figcaption {
+            padding: 24px 10px 8px;
+            transform: none;
+            opacity: 1;
         }
     }
-}
-
-.workDetail {
-    padding: $space 0;
-    background-color: #fff9fc;
-    .titleSpace {
-        padding: $space 0;
+    .workThumb__title {
+        font-size: 12px;
     }
-    ARTICLE {
-        padding: $space 0;
-        .titleDiv {
-            text-align: center;
-            padding-bottom: 45px;
-            SPAN {
-                border-bottom: solid 2px #696969;
-                padding-bottom: 15px;
-            }
-            H2 {
-                color: #4b4b4b;
-                font-weight: normal;
-                font-size: clamp(18px, 1vw, 26px);
-            }
-        }
-        FIGURE {
-            text-align: center;
-            padding-bottom: 45px;
-            IMG {
-                max-width: 650px;
-                width: 100%;
-                height: auto;
-                aspect-ratio: 3 / 2;
-                object-fit: cover;
-            }
-        }
-        .memoDiv {
-            color: #4b4b4b;
-            font-weight: normal;
-            font-size: clamp(15px, 1vw, 20px);
-            text-align: center;
+    .workThumb__tool {
+        display: none;
+    }
+    .workDetailItem,
+    .workDetailItem.is-reverse {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 28px 0;
+        .workDetailItem__image {
+            order: 0;
         }
     }
-}
-
-@media (max-width: 767px) {
-    .workDetail {
-        padding: 20px 0;
-        .memoDiv {
-            font-size: 12px!important;
-        }
+    .workDetailItem__no {
+        font-size: 32px;
     }
 }

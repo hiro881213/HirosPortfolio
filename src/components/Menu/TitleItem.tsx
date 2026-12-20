@@ -1,10 +1,13 @@
 import { LogoInf } from '../Common/LogoInf';
 
+// ∞ロゴの上にサイト名を重ねたタイトル
 export const TitleItem = () => {
     return (
-        <>
-            <LogoInf type={2} />
-            <h1 style={{ marginTop: '-144px', position: 'sticky' }}>HIRO'S<br />PORTFOLIO</h1>
-        </>
+        <div className='titleItem'>
+            <div className='titleItem__logo'>
+                <LogoInf type={2} />
+            </div>
+            <h1 className='titleItem__text'>HIRO'S<br />PORTFOLIO</h1>
+        </div>
     );
 };

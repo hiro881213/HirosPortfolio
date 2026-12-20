@@ -1,35 +1,22 @@
-import MediaQuery from 'react-responsive';
-
-import { SCENARIOS } from '../../data/scenarios';
-import { PageHeader } from '../Common/PageHeader';
-import { ScenarioCover } from './ScenarioCover';
+import { SiteHeader } from '../Common/SiteHeader';
+import { SectionTitle } from '../Common/SectionTitle';
 import { ScriptList } from './ScriptList';
 
-import classes from './scss/ScriptMain.module.scss';
+import './scss/Script.scss';
 
 export const ScriptMain = () => {
     return (
         <>
-            <PageHeader />
-            <MediaQuery query='(min-width: 768px)'>
-                <main className={classes.mainClass}>
-                    <label>脚本作品集</label>
-                    <div className={classes.listScripts}>
-                        <ScriptList />
-                    </div>
-                </main>
-            </MediaQuery>
-            <MediaQuery query='(max-width: 767px)'>
-                <div className={classes.mainClass}>
-                    <label>脚本作品集</label>
-                    {SCENARIOS.map((scenario, index) => (
-                        // 1枚おきに上下の余白を入れて間隔をあける
-                        <div key={scenario.id} style={index % 2 === 0 ? { padding: '150px 0' } : undefined}>
-                            <ScenarioCover scenario={scenario} className={classes.scriptImg} />
-                        </div>
-                    ))}
+            <SiteHeader />
+            <main className='scriptPage'>
+                {/* 背景の縦書きタイトル（飾り） */}
+                <span className='scriptPage__vertical' aria-hidden='true'>脚本作品集</span>
+                <div className='w-container'>
+                    <SectionTitle eyebrow='SCENARIO' title='脚本作品集' />
+                    <p className='scriptPage__lead'>表紙をクリックすると、本のようにページをめくって読めます。</p>
+                    <ScriptList />
                 </div>
-            </MediaQuery>
+            </main>
         </>
     );
 };

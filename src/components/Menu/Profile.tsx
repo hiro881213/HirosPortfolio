@@ -1,49 +1,35 @@
-import { Fragment } from 'react';
+// プロフィール（PC・スマホ共通）
 
-// プロフィール表示（PC は1行ずつ、スマホは項目名と内容を分けて表示する）
-
-const indent = { paddingLeft: '20px' };
+const PROFILE_ITEMS = [
+    ['Name', 'F.T.Hiro'],
+    ['Degree', 'Master of Engineering'],
+    ['Career', 'System Engineer In SIer Company'],
+    ['Position', 'PM & Full Stack Engineer'],
+];
 
 const OTHER_SKILLS = ['Scenario writing', 'Video Production', 'Video Editing'];
 
-const OtherSkills = () => (
-    <>
-        <h3>Other Skill:</h3>
-        {OTHER_SKILLS.map((skill) => (
-            <h3 key={skill} style={indent}>{skill}</h3>
-        ))}
-    </>
-);
-
-export const PcProfile = () => {
+export const Profile = () => {
     return (
-        <>
-            <h3>Name: F.T.Hiro</h3>
-            <h3>Degree: Master of Engineering</h3>
-            <h3>Career: System Engineer In SIer Company</h3>
-            <h3>Position: PM & Full Stack Engineer</h3>
-            <OtherSkills />
-        </>
-    );
-};
-
-export const SmartProfile = () => {
-    const items = [
-        ['Name:', 'F.T.Hiro'],
-        ['Degree:', 'Master of Engineering'],
-        ['Career:', 'System Engineer In SIer Company'],
-        ['Position:', 'Full Stack'],
-    ];
-
-    return (
-        <>
-            {items.map(([label, value]) => (
-                <Fragment key={label}>
-                    <h3>{label}</h3>
-                    <h3 style={indent}>{value}</h3>
-                </Fragment>
-            ))}
-            <OtherSkills />
-        </>
+        <div className='profile'>
+            <p className='profile__eyebrow'>PROFILE</p>
+            <h2 className='profile__title'>Road Of Contents Creator</h2>
+            <dl className='profile__list'>
+                {PROFILE_ITEMS.map(([label, value]) => (
+                    <div key={label} className='profile__row'>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                    </div>
+                ))}
+                <div className='profile__row'>
+                    <dt>Other Skill</dt>
+                    <dd className='profile__skills'>
+                        {OTHER_SKILLS.map((skill) => (
+                            <span key={skill} className='profile__skill'>{skill}</span>
+                        ))}
+                    </dd>
+                </div>
+            </dl>
+        </div>
     );
 };

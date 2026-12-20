@@ -1,48 +1,77 @@
 .shutter {
-    width: 100vw;
-    height: 100vh;
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: auto;
-    background-color: #EEE;
+    inset: 0;
     z-index: 99;
-    -webkit-animation: byeShutter 3.5s forwards;
-    animation: byeShutter 3.5s forwards;
+    display: grid;
+    place-items: center;
+    background: var(--c-dark);
+    color: #fff;
+    cursor: pointer;
+    animation: shutterUp 0.9s cubic-bezier(0.76, 0, 0.24, 1) 2.1s forwards;
 }
 
-.logo {
+// クリックされたらすぐ幕を上げる
+.skip {
+    animation-delay: 0s;
+    animation-duration: 0.5s;
+}
+
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(48px, 10vw, 128px);
+    line-height: 1;
+    letter-spacing: 0.04em;
+}
+
+.line {
+    display: block;
+    overflow: hidden;
+    padding: 0.06em 0;
+}
+
+.char {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 0.8s var(--ease) forwards;
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    height: 6px;
+    margin-top: 18px;
+    border-radius: 6px;
+    background: var(--grad);
+    transform: scaleX(0);
+    animation: grow 0.9s var(--ease) 0.8s forwards;
+}
+
+.hint {
     position: absolute;
-    width: 100vw;
-    top: 50vw;
-    left: 50vh;
-    margin: auto;
-    -webkit-animation: logo 1s forwards;
-    animation: logo 1.5s forwards;
-    animation-delay: 0.2s;
+    bottom: 32px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
 }
 
-@keyframes byeShutter {
-    70% {
-        opacity: 1;
-    }
-    100% {
-        display: none;
-        opacity: 0;
-        z-index: -1;
+@keyframes rise {
+    to {
+        transform: translateY(0);
     }
 }
 
-@keyframes logo {
-    0% {
-        opacity: 1;
+@keyframes grow {
+    to {
+        transform: scaleX(1);
     }
-    50% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: scale(0.8);
+}
+
+@keyframes shutterUp {
+    to {
+        transform: translateY(-100%);
     }
 }

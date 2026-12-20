@@ -1,75 +1,69 @@
-import styled, { css, keyframes } from 'styled-components';
+import { useState } from 'react';
+
 import classes from './scss/HomeOpen.module.scss';
 
-// 文字が跳ねるアニメーション
-const boundAnim = keyframes`
-    0%,100% {top: 0;transform: scale(1);}
-    30% {top: -25%;}
-    50% {transform: scale(1);}
-    90% {top: 0;transform: scale(1.2,0.8);}
-`;
+// 1回の訪問で一度だけ流す（トップに戻るたびに待たされないように）
+const STORAGE_KEY = 'hiro-portfolio-opening-shown';
 
-// n 文字目の横位置（em）。文字ごとに 0.1 秒ずつ遅らせて跳ねさせる
-const LETTER_LEFTS = [-3.3, -1.5, 0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5];
-
-const letterPositions = LETTER_LEFTS.map((left, index) => css`
-    &:nth-child(${index + 1}) {
-        left: ${left}em;
-        animation: ${boundAnim} 0.8s ${index / 10}s infinite;
+const hasShown = (): boolean => {
+    try {
+        return window.sessionStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+        return false;
     }
-`);
+};
 
-const Container = styled.div`
-    position: relative;
-    width: 100%;
-    height: 150px;
-    margin-top: 25vh;
-`;
-
-const Container2 = styled.div`
-    position: relative;
-    width: 100%;
-    height: 150px;
-    margin-left: -80px;
-`;
-
-const Bound = styled.p`
-    span {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        bottom: 50px;
-        margin: auto;
-        font-family: 'Montserrat Subrayada', sans-serif;
-        font-size: 7em;
-        font-weight: 600;
-        color: #555;
-        text-align: center;
-        width: 400px;
-        height: 10px;
-        ${letterPositions}
+const markShown = (): void => {
+    try {
+        window.sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch {
+        // プライベートブラウズなどで保存できなくても表示には影響しない
     }
-`;
+};
 
-const BoundText = ({ text }: { text: string }) => (
-    <Bound>
+// 1文字ずつ下からせり上がる文字列
+const RiseText = ({ text, offset }: { text: string; offset: number }) => (
+    <span className={classes.line} aria-hidden='true'>
         {Array.from(text).map((char, index) => (
-            <span key={index}>{char}</span>
+            <span
+                key={index}
+                className={classes.char}
+                style={{ animationDelay: `${(offset + index) * 45}ms` }}
+            >
+                {char}
+            </span>
         ))}
-    </Bound>
+    </span>
 );
 
-// PC版トップページのオープニング（シャッターが開く演出）
+// トップページのオープニング。タイトルが現れたあと幕が上がる。クリックで飛ばせる
 export const HomeOpen = () => {
+    const [visible, setVisible] = useState(() => !hasShown());
+    const [skipping, setSkipping] = useState(false);
+
+    if (!visible) return null;
+
+    const finish = () => {
+        markShown();
+        setVisible(false);
+    };
+
     return (
-        <div className={classes.shutter}>
-            <Container>
-                <BoundText text="HIRO's" />
-            </Container>
-            <Container2>
-                <BoundText text='PORTFOLIO' />
-            </Container2>
+        <div
+            className={`${classes.shutter} ${skipping ? classes.skip : ''}`}
+            onClick={() => setSkipping(true)}
+            onAnimationEnd={(event) => {
+                // 幕そのもののアニメーションが終わったら消す（文字のアニメーションは無視）
+                if (event.target === event.currentTarget) finish();
+            }}
+            role='presentation'
+        >
+            <div className={classes.title}>
+                <RiseText text="HIRO'S" offset={0} />
+                <RiseText text='PORTFOLIO' offset={6} />
+                <span className={classes.bar} />
+            </div>
+            <span className={classes.hint}>クリックでスキップ</span>
         </div>
     );
 };

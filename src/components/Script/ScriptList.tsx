@@ -1,27 +1,16 @@
-import Carousel from 'react-multi-carousel';
-import 'react-multi-carousel/lib/styles.css';
-
 import { SCENARIOS } from '../../data/scenarios';
+import { Reveal } from '../Common/Reveal';
 import { ScenarioCover } from './ScenarioCover';
-import classes from './scss/ScriptList.module.scss';
 
-// どの画面幅でも1枚ずつ表示する
-const responsive = {
-    superLargeDesktop: { breakpoint: { max: 4000, min: 3000 }, items: 1 },
-    desktop: { breakpoint: { max: 3000, min: 1024 }, items: 1 },
-    tablet: { breakpoint: { max: 1024, min: 464 }, items: 1 },
-    mobile: { breakpoint: { max: 464, min: 0 }, items: 1 },
-};
-
-// PC 向けの脚本一覧（カルーセル）
+// 脚本の表紙を並べる（PC は横並び、スマホは縦並び）
 export const ScriptList = () => {
     return (
-        <Carousel responsive={responsive}>
-            {SCENARIOS.map((scenario) => (
-                <div key={scenario.id}>
-                    <ScenarioCover scenario={scenario} className={classes.scriptImg} />
-                </div>
+        <div className='scenarioGrid'>
+            {SCENARIOS.map((scenario, index) => (
+                <Reveal key={scenario.id} delay={index * 120}>
+                    <ScenarioCover scenario={scenario} />
+                </Reveal>
             ))}
-        </Carousel>
+        </div>
     );
 };

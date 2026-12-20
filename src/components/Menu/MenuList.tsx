@@ -3,18 +3,21 @@ import './scss/MenuList.scss';
 
 import { PcMenu } from './PcMenu';
 import { MenuItems } from './MenuItem';
-import { SmartProfile } from './Profile';
+import { Profile } from './Profile';
+import { TitleItem } from './TitleItem';
+import { Reveal } from '../Common/Reveal';
 
 export const MenuList = () => {
     return (
         <>
             <MediaQuery query='(max-width: 767px)'>
-                <div className='posts-container'>
-                    <article className='post'>
-                        <h2>Road Of Contents Creator</h2>
-                        <SmartProfile />
-                    </article>
-                    <MenuItems />
+                <div className='spMenu w-container'>
+                    <TitleItem />
+                    <Reveal>
+                        <Profile />
+                    </Reveal>
+                    <p className='spMenu__heading'>MENU</p>
+                    <MenuItems wrap={(card, index) => <Reveal key={index} delay={index * 80}>{card}</Reveal>} />
                 </div>
             </MediaQuery>
 

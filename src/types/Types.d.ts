@@ -27,6 +27,8 @@ declare module 'page-flip' {
         loadFromHTML(items: HTMLElement[]): void;
         flipNext(): void;
         flipPrev(): void;
+        getCurrentPageIndex(): number;
+        on(eventName: 'flip', callback: (event: { data: number | string }) => void): PageFlip;
         destroy(): void;
     }
 }

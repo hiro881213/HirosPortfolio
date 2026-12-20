@@ -1,49 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Monoton&display=swap');
-@import url('https://fonts.googleapis.com/earlyaccess/hannari.css');
-.allAbout {
-    height: 85vh;
+// ------------------------------------------------
+// About ページ
+// ------------------------------------------------
+
+/** 冒頭：写真を文字の形に切り抜いたタイトル */
+
+.aboutHero {
+    position: relative;
+    height: calc(88vh - var(--header-h));
+    min-height: 420px;
+    overflow: hidden;
     background-color: #fdfdfd;
     .bgImg {
-        background-size: 95vw;
-        opacity: 0;
         position: absolute;
-        top: 20vh;
-        left: 0;
-        bottom: 0;
-        right: 0;
-        overflow: hidden;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        background-size: cover;
+        background-position: center;
         background-repeat: no-repeat;
         -webkit-background-clip: text;
+        background-clip: text;
         color: transparent;
         animation: bgAnime 16s infinite;
         h1 {
-            font-size: 17vw;
-            font-weight: bold;
+            margin: 0;
+            font-family: 'Monoton', cursive;
+            font-size: min(16vw, 22vh);
+            font-weight: normal;
             text-align: center;
             line-height: 0.9em;
-            letter-spacing: 0.1em;
-            font-family: 'Monoton';
+            letter-spacing: 0.08em;
         }
-    }
-    H2 {
-        font-size: 50px;
-        color: #808080;
-        font-family: 'Changa', sans-serif;
     }
 }
 
-@media (max-width: 767px) {
-    .allAbout {
-        .bgImg {
-            background-size: 220vw;
-            -ms-writing-mode: tb-rl;
-            writing-mode: vertical-rl;
-            h1 {
-                font-size: 30vw;
-                text-align: left;
-                margin: 20px 5%;
-            }
-        }
+.aboutHero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    color: var(--c-muted);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-decoration: none;
+    &::after {
+        content: '';
+        width: 1px;
+        height: 40px;
+        background: linear-gradient(var(--c-muted), transparent);
+        animation: scrollLine 2s var(--ease) infinite;
+        transform-origin: top;
+    }
+}
+
+@keyframes scrollLine {
+    0% {
+        transform: scaleY(0);
+    }
+    50% {
+        transform: scaleY(1);
+        transform-origin: top;
+    }
+    51% {
+        transform-origin: bottom;
+    }
+    100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
     }
 }
 
@@ -66,145 +94,199 @@
 }
 
 @media (max-width: 767px) {
-    .allAbout {
-        H2 {
-            font-size: 30px;
-        }
-    }
-}
-
-.careerAreaColor {
-    background-color: #f9f9ff;
-}
-
-.careerArea {
-    height: 2800px;
-    font-family: 'M PLUS 1p', sans-serif;
-    UL {
-        list-style: none;
-        font-size: 15px;
-        LI {
-            padding-bottom: 20px;
-            margin-bottom: 20px;
-            border-bottom: solid;
-            border-color: #dcdcdc;
-            border-width: 2px;
-            .wrap {
-                display: flex;
-                .title {
-                    display: flex;
-                }
+    .aboutHero {
+        height: 70vh;
+        .bgImg {
+            background-size: 220vw;
+            writing-mode: vertical-rl;
+            h1 {
+                font-size: 28vw;
             }
         }
     }
-    H2 {
-        font-size: 50px;
-        color: #808080;
-        font-family: 'Changa', sans-serif;
+}
+
+/** セクション共通 */
+
+.aboutSection {
+    padding: clamp(64px, 9vw, 120px) 0;
+    scroll-margin-top: var(--header-h);
+    &--career {
+        background: var(--c-light);
+    }
+    &--skill {
+        background: var(--c-surface);
+    }
+    &--creative {
+        background: var(--c-light);
+    }
+}
+
+/** 経歴：年表 */
+
+.careerLead {
+    max-width: 720px;
+    margin: -16px 0 48px;
+    color: var(--c-muted);
+    font-size: 15px;
+}
+
+.careerTimeline {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    padding-left: 36px;
+    &::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(var(--c-pink), var(--c-blue));
+        border-radius: 2px;
+        opacity: 0.5;
+    }
+}
+
+.careerItem {
+    position: relative;
+    &::before {
+        content: '';
+        position: absolute;
+        left: -35px;
+        top: 28px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--c-surface);
+        border: 4px solid var(--c-blue);
+        box-shadow: 0 0 0 4px var(--c-light);
+    }
+}
+
+.careerCard {
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    background: var(--c-surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+    }
+    p {
+        margin: 0;
+    }
+}
+
+.careerCard__system {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--c-blue);
+}
+
+.careerCard__title {
+    margin: 2px 0 8px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.careerCard__desc {
+    color: #3d4252;
+    font-size: 15px;
+}
+
+.careerCard__scale {
+    margin-top: 4px !important;
+    color: var(--c-muted);
+    font-size: 13px;
+}
+
+.careerCard__chips {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+.careerCard__chipLabel {
+    padding-top: 2px;
+    color: var(--c-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 767px) {
+    .careerTimeline {
+        padding-left: 28px;
+    }
+    .careerItem::before {
+        left: -27px;
+    }
+    .careerCard {
+        padding: 18px;
+    }
+    .careerCard__title {
+        font-size: 17px;
+    }
+    .careerCard__desc {
+        font-size: 14px;
+    }
+}
+
+/** スキル：アイコンのタイル */
+
+.skillGroup {
+    margin-bottom: 40px;
+    h3 {
+        margin: 0 0 14px;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--c-muted);
+    }
+}
+
+.skillGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.skillTile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
     }
 }
 
 @media (max-width: 767px) {
-    .careerArea {
-        height: 2400px;
-        UL {
-            font-size: 12px;
-            padding: 0;
-        }
+    .skillGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
     }
-    H2 {
-        font-size: 30px!important;
-    }
-}
-
-.skillAreaColor {
-    background-color: #fffff9;
-}
-
-.skillArea {
-    height: 1800px;
-    padding: 20px 0px;
-    H3 {
-        padding: 18px 0;
-        font-family: 'Changa', sans-serif;
-    }
-    .skill-container {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 32px 25px;
-        overflow: hidden;
-        .skillPost {
-            IMG {
-                width: 200px;
-                height: 150px;
-            }
-        }
-    }
-    H2 {
-        font-size: 50px;
-        color: #808080;
-        font-family: 'Changa', sans-serif;
-    }
-}
-
-@media (max-width: 767px) {
-    .skillArea {
-        height: 1400px;
-        padding: 0px;
-        H3 {
-            padding: 0;
-        }
-        .skill-container {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0px;
-            .skillPost {
-                IMG {
-                    width: 80px;
-                    height: 60px;
-                }
-            }
-        }
-    }
-    H2 {
-        font-size: 30px;
-    }
-}
-
-.creativeArea {
-    height: 850px;
-    .skill-container {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 32px 25px;
-        overflow: hidden;
-        .skillPost {
-            IMG {
-                width: 200px;
-                height: 150px;
-            }
-        }
-    }
-    H2 {
-        font-size: 50px;
-        color: #808080;
-        font-family: 'Changa', sans-serif;
-    }
-}
-
-@media (max-width: 767px) {
-    .creativeArea {
-        H3 {
-            padding: 18px 0;
-            font-family: 'Changa', sans-serif;
-        }
-        .skill-container {
-            grid-template-columns: repeat(2, 1fr);
-            .skillPost {
-                IMG {
-                    width: 80px;
-                    height: 60px;
-                }
-            }
-        }
+    .skillTile {
+        border-radius: 12px;
     }
 }
