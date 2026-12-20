@@ -1,5 +1,5 @@
 import React from 'react';
-import type { VFC } from "react";
+import type { FC } from "react";
 import { Routes, Route } from 'react-router-dom';
 
 import './App.scss';
@@ -10,7 +10,7 @@ import { WorkMain } from './components/Works/WorkMain';
 import { ScriptMain } from './components/Script/ScriptMain';
 import { ReadScenarioMain } from './components/ReadScenario/ReadScenarioMain';
 
-export const App : VFC = () => {
+export const App : FC = () => {
 
   return (
     <>
