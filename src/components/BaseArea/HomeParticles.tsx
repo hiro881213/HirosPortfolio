@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import Particles from 'react-tsparticles';
 
-import classes from './scss/Particle.module.scss';
 import particlesParams1 from '../../assets/particles-default.json';
 import particlesParams2 from '../../assets/particles-default2.json';
 import particlesParams3 from '../../assets/particles-default3.json';
@@ -16,5 +15,5 @@ export const HomeParticles = () => {
         [],
     );
 
-    return <Particles className={classes.Particle} options={options as object} />;
+    return <Particles options={options as object} />;
 };

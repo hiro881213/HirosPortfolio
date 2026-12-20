@@ -2,39 +2,22 @@ import MediaQuery from 'react-responsive';
 
 import { HomeOpen } from './HomeOpen';
 import { HomeParticles } from './HomeParticles';
-import { HeaderData } from '../HeaderArea/HeaderData';
+import { SiteHeader } from '../Common/SiteHeader';
 import { MenuList } from '../Menu/MenuList';
 import './scss/BaseApp.scss';
 
-const HomeContent = () => (
-    <>
-        <header>
-            <HeaderData />
-        </header>
-        <section className='menuList'>
-            <div className='w-container' style={{ height: '100%' }}>
-                <MenuList />
-            </div>
-        </section>
-    </>
-);
-
 export const BaseApp = () => {
     return (
-        <>
-            {/* スマートフォン向け画面レイアウト */}
-            <MediaQuery query='(max-width: 767px)'>
-                <div className='all'>
-                    <HomeContent />
-                </div>
-            </MediaQuery>
-
-            {/* PC向け画面レイアウト：オープニングと背景パーティクル付き */}
+        <div className='home'>
+            <HomeOpen />
+            {/* 背景のパーティクルは PC のみ（スマホでは重くなるため） */}
             <MediaQuery query='(min-width: 768px)'>
-                <HomeOpen />
                 <HomeParticles />
-                <HomeContent />
             </MediaQuery>
-        </>
+            <SiteHeader theme='dark' />
+            <main className='home__main'>
+                <MenuList />
+            </main>
+        </div>
     );
 };

@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
+import type { ReactNode } from 'react';
 
-import { useScrollToTop } from '../../hooks/useScrollToTop';
 import { importAll } from '../../utils/importAll';
-import { PageHeader } from '../Common/PageHeader';
+import { SiteHeader } from '../Common/SiteHeader';
+import { SectionTitle } from '../Common/SectionTitle';
 import { AboutBackImage } from './AboutBackImage';
 import { SkillList } from './AboutSkillArticle';
 import { AboutMyCareer } from './AboutMyCareer';
@@ -25,61 +26,53 @@ const loadSkillIcons = () => ({
     creativeSoft: importAll(require.context('../../assets/about/creativeSoft', true, /\.(jpg)$/)),
 });
 
-export const AboutMain = () => {
+const SkillGroup = ({ title, children }: { title: string; children: ReactNode }) => (
+    <div className='skillGroup'>
+        <h3>{title}</h3>
+        {children}
+    </div>
+);
 
-    useScrollToTop();
+export const AboutMain = () => {
 
     const icons = useMemo(loadSkillIcons, []);
 
     return (
         <>
-            <PageHeader className='workContainer w-container' />
-            <main>
+            <SiteHeader />
+            <main className='about'>
                 <section>
                     <AboutBackImage />
                 </section>
 
-                <section className='careerAreaColor'>
-                    <div className='w-container careerArea'>
-                        <h2>My Career</h2>
-                        <ul>
-                            <li style={{ paddingBottom: '60px' }}>2014年4月よりメーカー系SEのフルスタックエンジニアとしてDXを目的としたシステム開発に従事</li>
+                <section id='career' className='aboutSection aboutSection--career'>
+                    <div className='w-container'>
+                        <SectionTitle eyebrow='CAREER' title='My Career' />
+                        <p className='careerLead'>2014年4月よりメーカー系SEのフルスタックエンジニアとしてDXを目的としたシステム開発に従事</p>
+                        <div className='careerTimeline'>
                             {CAREER_IDS.map((id) => (
-                                <li key={id}><AboutMyCareer id={id} /></li>
+                                <AboutMyCareer key={id} id={id} />
                             ))}
-                        </ul>
+                        </div>
                     </div>
                 </section>
 
-                <section className='skillAreaColor'>
-                    <div className='skillArea w-container'>
-                        <h2>Programming Skills</h2>
-                        <h3>Frontend</h3>
-                        <SkillList urls={icons.front} />
-
-                        <h3>Backend</h3>
-                        <SkillList urls={icons.back} />
-
-                        <h3>Database</h3>
-                        <SkillList urls={[oracleLogo, mySQLLogo]} />
-
-                        <h3>Infrastructure</h3>
-                        <SkillList urls={icons.infrastructure} />
-
-                        <h3>Other</h3>
-                        <SkillList urls={[githubLogo]} />
+                <section className='aboutSection aboutSection--skill'>
+                    <div className='w-container'>
+                        <SectionTitle eyebrow='PROGRAMMING' title='Programming Skills' />
+                        <SkillGroup title='Frontend'><SkillList urls={icons.front} /></SkillGroup>
+                        <SkillGroup title='Backend'><SkillList urls={icons.back} /></SkillGroup>
+                        <SkillGroup title='Database'><SkillList urls={[oracleLogo, mySQLLogo]} /></SkillGroup>
+                        <SkillGroup title='Infrastructure'><SkillList urls={icons.infrastructure} /></SkillGroup>
+                        <SkillGroup title='Other'><SkillList urls={[githubLogo]} /></SkillGroup>
                     </div>
                 </section>
 
-                <section className='w-container'>
-                    <div className='creativeArea'>
-                        <h2>Creative Skills</h2>
-
-                        <h3>Software</h3>
-                        <SkillList urls={icons.creativeSoft} />
-
-                        <h3>Other</h3>
-                        <SkillList urls={[recording, scenario]} />
+                <section className='aboutSection aboutSection--creative'>
+                    <div className='w-container'>
+                        <SectionTitle eyebrow='CREATIVE' title='Creative Skills' />
+                        <SkillGroup title='Software'><SkillList urls={icons.creativeSoft} /></SkillGroup>
+                        <SkillGroup title='Other'><SkillList urls={[recording, scenario]} /></SkillGroup>
                     </div>
                 </section>
             </main>

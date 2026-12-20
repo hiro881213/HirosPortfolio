@@ -1,0 +1,112 @@
+// ------------------------------------------------
+// 脚本一覧ページ
+// ------------------------------------------------
+
+.scriptPage {
+    position: relative;
+    min-height: calc(100vh - var(--header-h));
+    padding: clamp(56px, 8vw, 100px) 0;
+    overflow: hidden;
+    background: #fbf9f6;
+    .w-container {
+        position: relative;
+    }
+}
+
+.scriptPage__lead {
+    margin: -24px 0 40px;
+    color: var(--c-muted);
+    font-size: 14px;
+}
+
+// 右端に大きく薄く出す縦書きの文字。上から現れる
+.scriptPage__vertical {
+    position: absolute;
+    top: 40px;
+    right: 3vw;
+    writing-mode: vertical-rl;
+    font-size: clamp(64px, 9vw, 120px);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    color: rgba(49, 49, 49, 0.07);
+    white-space: nowrap;
+    clip-path: inset(0 0 100% 0);
+    animation: verticalIn 1.4s var(--ease) 0.2s forwards;
+    pointer-events: none;
+}
+
+@keyframes verticalIn {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.scenarioGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+}
+
+.scenarioCover {
+    display: block;
+    color: var(--c-ink);
+    text-decoration: none;
+}
+
+.scenarioCover__book {
+    overflow: hidden;
+    border-radius: 6px 14px 14px 6px;
+    background: #fff;
+    // 本の背表紙のような影
+    box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.05), var(--shadow);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    img {
+        width: 100%;
+        aspect-ratio: 1182 / 1241;
+        object-fit: cover;
+    }
+}
+
+.scenarioCover__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.scenarioCover__no {
+    letter-spacing: 0.12em;
+    color: var(--c-muted);
+}
+
+.scenarioCover__read span {
+    display: inline-block;
+    transition: transform 0.35s var(--ease);
+}
+
+.scenarioCover:hover,
+.scenarioCover:focus-visible {
+    .scenarioCover__book {
+        transform: translateY(-8px) rotate(-1deg);
+        box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.05), var(--shadow-hover);
+    }
+    .scenarioCover__read span {
+        transform: translateX(5px);
+    }
+}
+
+@media (max-width: 767px) {
+    .scenarioGrid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        max-width: 340px;
+        margin: 0 auto;
+    }
+    .scriptPage__vertical {
+        display: none;
+    }
+}

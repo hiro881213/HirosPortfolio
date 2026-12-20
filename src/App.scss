@@ -1,10 +1,25 @@
-.App {
-  position: absolute;
-  width: 450px;
-  height: 200px;
-  top: 30px;
-  left: 60px;
-  z-index: 2;
+.notFound {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: calc(100vh - var(--header-h));
+  align-content: center;
+  text-align: center;
+  color: var(--c-muted);
+  p {
+    margin: 0;
+  }
+  .notFound__code {
+    font-family: var(--font-display);
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .pillButton {
+    margin-top: 24px;
+  }
 }
-
-

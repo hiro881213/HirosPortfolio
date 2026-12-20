@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
-import { useScrollToTop } from '../../hooks/useScrollToTop';
 import { importAll } from '../../utils/importAll';
-import { PageHeader } from '../Common/PageHeader';
+import { SiteHeader } from '../Common/SiteHeader';
+import { SectionTitle } from '../Common/SectionTitle';
 import { WorkItems } from './WorkItems';
 import { WorkDetail } from './WorkDetail';
 
@@ -13,35 +13,32 @@ const loadGraphics = () => importAll(require.context('../../assets/graphics', tr
 
 export const WorkMain = () => {
 
-    useScrollToTop();
-
     const images = useMemo(loadGraphics, []);
 
     return (
         <>
-            <PageHeader className='workContainer w-container' />
-
-            <div className='workTitle'>
-                <h1>Works</h1>
-            </div>
-
-            <section className='graphics'>
-                <div className='graphicsContainer w-container'>
-                    {images.map((image, index) => (
-                        <WorkItems pictUrl={image} workNo={index + 1} key={image} />
-                    ))}
-                </div>
-            </section>
-            <section className='workDetail'>
-                <div className='workTitle titleSpace'>
-                    <h1>Detail Works</h1>
-                </div>
-                <div>
-                    {images.map((image, index) => (
-                        <WorkDetail pictUrl={image} workNo={index + 1} key={image} />
-                    ))}
-                </div>
-            </section>
+            <SiteHeader />
+            <main className='works'>
+                <section className='works__section'>
+                    <div className='w-container'>
+                        <SectionTitle eyebrow='GRAPHIC WORKS' title='Works' />
+                        <p className='works__lead'>写真をクリックすると、下の詳細までスクロールします。</p>
+                        <div className='workGrid'>
+                            {images.map((image, index) => (
+                                <WorkItems pictUrl={image} workNo={index + 1} key={image} />
+                            ))}
+                        </div>
+                    </div>
+                </section>
+                <section className='works__section works__section--detail'>
+                    <div className='w-container'>
+                        <SectionTitle eyebrow='DETAIL' title='Detail Works' />
+                        {images.map((image, index) => (
+                            <WorkDetail pictUrl={image} workNo={index + 1} key={image} />
+                        ))}
+                    </div>
+                </section>
+            </main>
         </>
     );
 };

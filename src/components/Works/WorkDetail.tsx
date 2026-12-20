@@ -1,6 +1,4 @@
-import 'animate.css';
-
-import { useAppearOnce } from '../../hooks/useAppearOnce';
+import { Reveal } from '../Common/Reveal';
 import { getWorkLabels, workAnchorId } from './workLabels';
 
 type Props = {
@@ -9,25 +7,23 @@ type Props = {
     workNo: number;
 };
 
-// 作品の詳細（タイトル・使用ツール・画像・説明）
+// 作品の詳細（画像と、タイトル・使用ツール・説明）。PC では左右交互に並べる
 export const WorkDetail = ({ pictUrl, workNo }: Props) => {
-    const { ref, inView } = useAppearOnce();
     const { title, message, tool } = getWorkLabels(workNo);
 
     return (
-        <article ref={ref} id={workAnchorId(workNo)} className='w-container'>
-            {inView && (
-                <div className='animate__animated animate__zoomIn'>
-                    <div className='titleDiv'><span>{title}</span></div>
-                    <div className='memoDiv'>Maked By <span style={{ fontWeight: 'bold' }}>{tool}</span></div>
-                    <figure>
-                        <img src={pictUrl} alt={title} />
-                    </figure>
-                    <div className='memoDiv'>
-                        <span>{message}</span>
-                    </div>
-                </div>
-            )}
+        <article id={workAnchorId(workNo)} className={`workDetailItem ${workNo % 2 === 0 ? 'is-reverse' : ''}`}>
+            <Reveal variant='zoom' className='workDetailItem__image'>
+                <figure>
+                    <img src={pictUrl} alt={title} loading='lazy' />
+                </figure>
+            </Reveal>
+            <Reveal delay={120} className='workDetailItem__text'>
+                <span className='workDetailItem__no'>{String(workNo).padStart(2, '0')}</span>
+                <h3>{title}</h3>
+                <p className='workDetailItem__tool'>Made with <span className='chip'>{tool}</span></p>
+                <p className='workDetailItem__message'>{message}</p>
+            </Reveal>
         </article>
     );
 };
