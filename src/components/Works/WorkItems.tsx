@@ -1,49 +1,32 @@
 import AnchorLink from 'react-anchor-link-smooth-scroll';
-import graphicData from '../../assets/textLabels/textlabelMenu.json'
-import { useInView } from 'react-intersection-observer';
 import 'animate.css';
 
-export const WorkItems = (props: any) => {
+import { useAppearOnce } from '../../hooks/useAppearOnce';
+import { getWorkLabels, workAnchorId } from './workLabels';
 
-    let target = props.target;
-    let title = '';
+type Props = {
+    pictUrl: string;
+    // 作品番号（1 始まり）
+    workNo: number;
+};
 
-    const targetTitleKey = `graphicTitle${target}`;
-
-    for (const v in graphicData) {
-
-        const key = v as keyof typeof graphicData
-
-        if (String(key) === targetTitleKey ) {
-            title = graphicData[key];
-            break;
-        }
-
-    }
-
-    const { ref, inView } = useInView({
-        // オプション
-        rootMargin: '0px', // ref要素が現れてから50px過ぎたら
-        triggerOnce: true, // 最初の一度だけ実行
-    });
+// 作品一覧のサムネイル。クリックで詳細までスクロールする
+export const WorkItems = ({ pictUrl, workNo }: Props) => {
+    const { ref, inView } = useAppearOnce();
+    const { title } = getWorkLabels(workNo);
 
     return (
-        <>
-            <article ref={ref} className = 'graphic'>
-            {
-                inView && (
-                    <div className="animate__animated animate__rotateInDownLeft">
-                        <AnchorLink href={`#work${target}`}>
-                            <figure>
-                                <img src= {props.pictUrl} alt = 'image'></img>
-                                <span><h2>{title}</h2></span>
-                            </figure>
-                        </AnchorLink>
-                    </div>
-                )
-            }
-
-            </article>
-        </>
+        <article ref={ref} className='graphic'>
+            {inView && (
+                <div className='animate__animated animate__rotateInDownLeft'>
+                    <AnchorLink href={`#${workAnchorId(workNo)}`}>
+                        <figure>
+                            <img src={pictUrl} alt={title} />
+                            <span><h2>{title}</h2></span>
+                        </figure>
+                    </AnchorLink>
+                </div>
+            )}
+        </article>
     );
-}
+};

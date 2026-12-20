@@ -1,94 +1,37 @@
-import { useInView } from 'react-intersection-observer';
 import 'animate.css';
-import myCareerLabel from '../../assets/textLabels/myCareerLabel.json'
+import myCareerLabel from '../../assets/textLabels/myCareerLabel.json';
+import { useAppearOnce } from '../../hooks/useAppearOnce';
 
+type Props = {
+    id: number;
+};
 
-export const AboutMyCareer = (props: any) => {
+// myCareerLabel.json から "<項目名><id>" のラベルを取り出す（無ければ空文字）
+const getLabel = (name: string, id: number): string => {
+    const labels: Record<string, string> = myCareerLabel;
+    return labels[`${name}${id}`] ?? '';
+};
 
-    // -------------------------------------------
-    // ラベル設定処理
-    // -------------------------------------------
-
-    const id = props.id;
-
-    // 表示ラベル変数群
-    let sysName = "";
-    let title = "";
-    let first = "";
-    let second = "";
-    let third = ""
-    let fourth = "";
-    let five = "";
-
-    // キー一覧
-    const sysNameKey = `sysName${id}`;
-    const titleKey = `title${id}`;
-    const firstKey = `first${id}`;
-    const secondKey = `second${id}`;
-    const thirdKey = `third${id}`;
-    const fourthKey = `fourth${id}`;
-    const fiveKey = `fives${id}`
-
-    for (const v in myCareerLabel) {
-
-        const key = v as keyof typeof myCareerLabel
-
-        if (String(key) === sysNameKey ) {
-            sysName = myCareerLabel[key];
-        }
-
-        if (String(key) === titleKey ) {
-            title = myCareerLabel[key];
-        }
-
-        if (String(key) === firstKey ) {
-            first = myCareerLabel[key];
-        }
-
-        if (String(key) === secondKey ) {
-            second = myCareerLabel[key];
-        }
-
-        if (String(key) === thirdKey ) {
-            third = myCareerLabel[key];
-        }
-
-        if (String(key) === fourthKey ) {
-            fourth = myCareerLabel[key];
-        }
-
-        if (String(key) === fiveKey ) {
-            five = myCareerLabel[key];
-        }
-
-    }
-
-    const { ref, inView } = useInView({
-        // オプション
-        rootMargin: '-50px', // ref要素が現れてから50px過ぎたら
-        triggerOnce: true, // 最初の一度だけ実行
-    });
+// 職務経歴1件分。画面に入ったら左から表示する
+export const AboutMyCareer = ({ id }: Props) => {
+    const { ref, inView } = useAppearOnce('-50px');
 
     return (
-        <>
-            <div ref={ref} className='wrap'>
-            {
-                inView && (
-                    <div className="animate__animated animate__lightSpeedInLeft">
-                        <div className='title'><h3>{sysName}</h3></div>
-                        <div>
-                            <p>{title}</p>
-                            <p>{first}</p>
-                            <p>{second}</p>
-                            <br></br>
-                            <p>{third}</p>
-                            <p>{fourth}</p>
-                            <p>{five}</p>
-                        </div>
+        <div ref={ref} className='wrap'>
+            {inView && (
+                <div className='animate__animated animate__lightSpeedInLeft'>
+                    <div className='title'><h3>{getLabel('sysName', id)}</h3></div>
+                    <div>
+                        <p>{getLabel('title', id)}</p>
+                        <p>{getLabel('first', id)}</p>
+                        <p>{getLabel('second', id)}</p>
+                        <br />
+                        <p>{getLabel('third', id)}</p>
+                        <p>{getLabel('fourth', id)}</p>
+                        <p>{getLabel('fives', id)}</p>
                     </div>
-                )
-            }
-            </div>
-        </>
-    )
-}
+                </div>
+            )}
+        </div>
+    );
+};
