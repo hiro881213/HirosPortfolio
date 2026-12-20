@@ -1,4 +1,4 @@
-import type { VFC } from "react";
+import type { FC } from "react";
 import Particles from "react-tsparticles";
 import classes from "./scss/Particle.module.scss";
 import ParticlesParams from '../../assets/particles-default.json';
@@ -6,7 +6,7 @@ import ParticlesParams2 from '../../assets/particles-default2.json';
 import ParticlesParams3 from '../../assets/particles-default3.json';
 
 
-export const HomeParticles: VFC = () => {
+export const HomeParticles: FC = () => {
 
     // 乱数を生成する
     const min = 1 ;
